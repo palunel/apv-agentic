@@ -1,0 +1,159 @@
+
+- section:
+    heading: "PV Array Key Equipment"
+    lines:
+        - line:
+            hook: module
+            description: "Supply PV Modules"
+            definition: module
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: module
+            description: "Install PV Modules"
+            definition: module
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: module_interconnection
+            description: "Interconnection of PV Modules in series as a string with their own PV connectors"
+            definition: module
+            unit: No.
+            quantity:
+        - line:
+            hook: tracker
+            description: "Supply PV trackers type 1"
+            definition: tracker
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: tracker
+            description: "Install PV trackers type 1"
+            definition: tracker
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: string_inverter
+            description: "Supply string inverters"
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: string_inverter_count
+            description: "Install string inverters"
+            unit: No.
+            quantity:
+        - line:
+            hook: pts
+            description: "Supply Power Transformation Station (PTS) including LV/MV transformers,
+            all LV and MV equipment and accessories"
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: block_count
+            description: "Install Power Transformation Station (PTS) including LV/MV transformers,
+            all LV and MV equipment and accessories"
+            unit: No.
+            quantity:
+- section:
+    heading: "Civil Works"
+    lines:
+        - line:
+            hook: clean_terrain
+            description: "Clear natural terrain"
+            unit: m²
+            quantity:
+        - line:
+              hook: road_cut
+              description: "General Road Cut"
+              unit: m³
+              quantity:
+        - line:
+              hook: road_fill
+              description: "General Road Fill"
+              unit: m³
+              quantity:
+        - line:
+            hook: road_length
+            description: "Road length"
+            unit: m
+            quantity:
+        - line:
+            hook: security_fence_length
+            description: "Metal fence (2m high)"
+            unit: m
+            quantity:
+        - line:
+            hook: security_gate_qty
+            description: "Gate 6m"
+            unit: No.
+            quantity:
+        - line:
+            hook: security_gate_house_size
+            description: "Security gate house"
+            unit: m²
+            quantity:
+        - line:
+            hook: om_building_size
+            description: "O&M building"
+            unit: m²
+            quantity:
+- section:
+    heading: "Other"
+    lines:
+        - line:
+              hook: equipment_earth_mat_count
+              description: "Supply and install earth mats, bars and fittings for PTSs"
+              unit: No.
+              quantity:
+        - line:
+              hook: site_earth_mat_count
+              description: "Supply and install earth mats, bars and fittings for site infrastructure"
+              unit: No.
+              quantity:
+        - line:
+            hook: lighting_protection_qty
+            description: "Supply and install lightning protection"
+            unit: No.
+            quantity:
+        - line:
+            hook: additional_tracker_bonding
+            description: "Trackers additional bonding"
+            unit: No.
+            quantity:
+        - line:
+            hook: testing_commissioning_documentation_qty
+            description: "Testing, commissioning and documentation"
+            unit: No.
+            quantity:
+        - line:
+            hook: general_and_preliminary_qty
+            description: "General and preliminary"
+            unit: No.
+            quantity:
+        - line:
+            hook: studies_qty
+            description: "Studies"
+            unit: No.
+            quantity:
+        - line:
+            hook: grid_connection_infrastructure_qty
+            description: "Grid connection infrastructure"
+            unit: No.
+            quantity:
+        - line:
+            hook: overhead_lines_qty
+            description: "Overhead lines"
+            unit: No.
+            quantity:

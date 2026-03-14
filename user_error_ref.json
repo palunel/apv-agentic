@@ -1,0 +1,46 @@
+[
+    {
+        "Error code": "ARE_ERR_001",
+        "User message": "An error occurred while creating the preconfig report."
+    },
+    {
+        "Error code": "ARE_ERR_002",
+        "User message": "An error occurred while creating a project_folder."
+    },
+    {
+        "Error code": "ARE_ERR_003",
+        "User message": "An error occurred while connecting to our database. Please contact the support team."
+    },
+    {
+        "Error code": "ARE_ERR_004",
+        "User message": "An error occurred while connecting to our database. Please contact the support team."
+    },
+    {
+        "Error code": "ARE_ERR_005",
+        "User message": "An error occurred while connecting to our database. Please contact the support team."
+    },
+    {
+        "Error code": "ARE_ERR_006",
+        "User message": "An error occurred while connecting to our database. Please contact the support team."
+    },
+    {
+        "Error code": "ARE_ERR_007",
+        "User message": "An error occurred while generating reports. Please contact the support team."
+    },
+    {
+        "Error code": "ARE_ERR_008",
+        "User message": "An error occurred while trying to open a report file. Please contact the support team."
+    },
+    {
+        "Error code": "ARE_ERR_009",
+        "User message": "An error occurred while connecting to our database. Please contact the support team."
+    },
+    {
+        "Error code": "ARE_ERR_010",
+        "User message": "An error occurred while generating reports. Please contact the support team."
+    },
+    {
+        "Error code": "ARE_ERR_011",
+        "User message": "An error occurred while generating reports. Please contact the support team."
+    }
+]

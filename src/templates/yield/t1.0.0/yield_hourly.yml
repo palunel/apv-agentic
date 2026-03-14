@@ -1,0 +1,49 @@
+fields:
+  ghi:
+    description: "Global Horizontal Irradiance"
+    unit: "W/m\xB2" # W/m^2
+    precision: 3
+  dhi:
+    description: "Diffuse Horizontal Irradiance"
+    unit: "W/m\xB2"
+    precision: 3
+  temp_air:
+    description: "Air Temperature"
+    unit: "°C"
+    precision: 2
+  temp_cell:
+    description: "Cell Temperature"
+    unit: "°C"
+    precision: 2
+  g_poa:
+    description: "Global Plane of Array Irradiance"
+    unit: "W/m\xB2"
+    precision: 3
+  energy_production:
+    description: "Energy Production"
+    unit: "Wh"
+    precision: 3
+
+metadata:
+  project_name:
+    description: "Project Name"
+  iteration_name:
+    description: "Iteration Name"
+  latitude:
+    description: "Latitude"
+    unit: "°"
+    precision: 6
+  longitude:
+    description: "Longitude"
+    unit: "°"
+    precision: 6
+  altitude:
+    description: "Altitude"
+    unit: m
+    precision: 2
+  timezone:
+    description: "Timezone"
+  radiation_source:
+    description: "Solar Resource TMY"
+  tmy_years:
+    description: "TMY Years"

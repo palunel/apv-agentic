@@ -1,0 +1,140 @@
+string_inverter:
+- hook: number
+  description: "No."
+  unit:
+  precision:
+  conversion:
+- hook: id
+  description: "ID"
+  unit:
+  precision:
+  conversion:
+- hook: block_id
+  description: "Block ID"
+  unit:
+  precision:
+  conversion:
+- hook: x
+  description: "X"
+  unit:
+  precision: 3
+  conversion:
+- hook: y
+  description: "Y"
+  unit:
+  precision: 3
+  conversion:
+- hook: z
+  description: "Z"
+  unit:
+  precision: 1
+  conversion:
+- hook: dc_power
+  description: "DC Power"
+  unit: "W"
+  precision: 2
+  conversion:
+- hook: ac_power
+  description: "AC Power"
+  unit: "W"
+  precision: 2
+  conversion:
+- hook: inputs_utilised
+  description: "Inputs Utilised"
+  unit:
+  precision:
+  conversion:
+
+ac_combiner_box:
+- hook: number
+  description: "No."
+  unit:
+  precision:
+  conversion:
+- hook: id
+  description: "ID"
+  unit:
+  precision:
+  conversion:
+- hook: block_id
+  description: "Block ID"
+  unit:
+  precision:
+  conversion:
+- hook: x
+  description: "X"
+  unit:
+  precision: 3
+  conversion:
+- hook: y
+  description: "Y"
+  unit:
+  precision: 3
+  conversion:
+- hook: z
+  description: "Z"
+  unit:
+  precision: 1
+  conversion:
+- hook: dc_power
+  description: "DC Power"
+  unit: "W"
+  precision: 2
+  conversion:
+- hook: ac_power
+  description: "AC Power"
+  unit: "W"
+  precision: 2
+  conversion:
+- hook: inputs_utilised
+  description: "Inputs Utilised"
+  unit:
+  precision:
+  conversion:
+
+pts:
+- hook: number
+  description: "No."
+  unit:
+  precision:
+  conversion:
+- hook: id
+  description: "ID"
+  unit:
+  precision:
+  conversion:
+- hook: block_id
+  description: "Block ID"
+  unit:
+  precision:
+  conversion:
+- hook: x
+  description: "X"
+  unit:
+  precision: 3
+  conversion:
+- hook: y
+  description: "Y"
+  unit:
+  precision: 3
+  conversion:
+- hook: z
+  description: "Z"
+  unit:
+  precision: 1
+  conversion:
+- hook: dc_power
+  description: "DC Power"
+  unit: "W"
+  precision: 2
+  conversion:
+- hook: ac_power
+  description: "AC Power"
+  unit: "W"
+  precision: 2
+  conversion:
+- hook: inputs_utilised
+  description: "Inputs Utilised"
+  unit:
+  precision:
+  conversion:

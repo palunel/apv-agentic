@@ -1,0 +1,86 @@
+ac_string_cable:
+- hook: number
+  description: "No."
+  unit:
+  precision:
+  conversion:
+- hook: id
+  description: "ID"
+  unit:
+  precision:
+  conversion:
+- hook: source
+  description: "String Inverter"
+  unit:
+  precision:
+  conversion:
+- hook: destination
+  description: "PTS"
+  unit:
+  precision:
+  conversion:
+- hook: manufacturer
+  description: "Manufacturer"
+  unit:
+  precision:
+  conversion:
+- hook: model
+  description: "Model"
+  unit:
+  precision:
+  conversion:
+- hook: block_id
+  description: "Block ID"
+  unit:
+  precision:
+  conversion:
+- hook: size
+  description: "Size"
+  unit: "mm\xB2" # mm^2
+  precision: 2
+  conversion:
+- hook: outside_diameter
+  description: "Outside Diameter"
+  unit: "mm"
+  precision: 2
+  conversion:
+- hook: bending_radius
+  description: "Bending Radius"
+  unit: "mm"
+  precision: 2
+  conversion:
+- hook: cable_length
+  description: "Cable Length"
+  unit: "m"
+  precision: 2
+  conversion:
+- hook: resistance_90
+  description: "Resistance @ 90°C"
+  unit: "\u03A9/km" # ohm/km
+  precision: 3
+  conversion: 1000
+- hook: impedance
+  description: "Impedance"
+  unit: "\u03A9/km" # ohm/km
+  precision: 3
+  conversion: 1000
+- hook: volt_drop
+  description: "Volt Drop"
+  unit: "V"
+  precision: 2
+  conversion:
+- hook: volt_drop_percent
+  description: "Volt Drop"
+  unit: "%"
+  precision: 2
+  conversion:
+- hook: power_loss
+  description: "Power Loss"
+  unit: "W"
+  precision: 2
+  conversion:
+- hook: power_loss_percent
+  description: "Power Loss"
+  unit: "%"
+  precision: 2
+  conversion:

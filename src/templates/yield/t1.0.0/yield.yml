@@ -1,0 +1,525 @@
+site_parameters:
+    heading: "Site Parameters"
+    lines:
+        latitude:
+          description: "Latitude"
+          unit: "°"
+          quantity:
+        longitude:
+          description: "Longitude"
+          unit: "°"
+          quantity:
+        altitude:
+          description: "Altitude"
+          unit: m
+          quantity:
+        projection:
+            description: "Coordinate Reference System"
+            unit:
+            quantity:
+        timezone:
+          description: "Time Zone"
+          unit:
+          quantity:
+        max_temp:
+          description: "Maximum Temperature"
+          unit: "°C"
+          quantity:
+        min_temp:
+          description: "Minimum Temperature"
+          unit: "°C"
+          quantity:
+        average_temp:
+          description: "Average Temperature"
+          unit: "°C"
+          quantity:
+        solar_source:
+          description: "Solar Resource TMY"
+          unit:
+          quantity:
+        tmy_years:
+          description: "TMY Years"
+          unit:
+          quantity:
+
+system_parameters:
+    heading: "System Parameters"
+    lines:
+        architecture:
+          description: "Plant Architecture"
+          unit:
+          quantity:
+        dc_ac_ratio:
+          description: "DC/AC Ratio"
+          unit:
+          quantity:
+        pitch:
+          description: "Pitch"
+          unit: m
+          quantity:
+        gcr:
+          description: "Ground Coverage Ratio"
+          multi-tracker: "True"
+          unit:
+          quantity:
+        width:
+          description: "Tracker Width"
+          multi-tracker: "True"
+          unit: m
+          quantity:
+        height:
+          description: "Tracker Height"
+          unit: m
+          quantity:
+        mv_voltage:
+          description: "MV Voltage"
+          unit: kV
+          quantity:
+        albedo:
+          description: "Albedo"
+          unit:
+          quantity:
+        axis_tilt:
+          description: "Axis Tilt"
+          unit: "°"
+          quantity:
+        axis_azimuth:
+          description: "Axis Azimuth"
+          unit: "°"
+          quantity:
+        backtracking:
+          description: "Backtracking"
+          unit:
+          quantity:
+        max_angle:
+          description: "Max Backtracking Angle"
+          unit: "°"
+          quantity:
+        bifaciality_factor:
+          description: "Bifaciality Factor"
+          multi-tracker: "True"
+          unit:
+          quantity:
+
+module:
+    heading: "PV Module"
+    lines:
+        manufacturer:
+          description: "Manufacturer"
+          multi-tracker: "True"
+          unit:
+          quantity:
+        model:
+          description: "Model"
+          multi-tracker: "True"
+          unit:
+          quantity:
+        power:
+          description: "Power (@STC)"
+          multi-tracker: "True"
+          unit: Wp
+          quantity:
+        modules_in_series:
+          description: "PV Modules in Series"
+          multi-tracker: "True"
+          unit:
+          quantity:
+        string_count:
+          description: "Total PV Strings"
+          multi-tracker: "True"
+          unit:
+          quantity:
+        module_count:
+          description: "Total PV Modules"
+          multi-tracker: "True"
+          unit:
+          quantity:
+        total_power:
+          description: "Total PV Power"
+          unit: kWp
+          quantity:
+
+string_inverter:
+    heading: "String Inverter"
+    lines:
+        manufacturer:
+          description: "Manufacturer"
+          unit:
+          quantity:
+        model:
+          description: "Model"
+          unit:
+          quantity:
+        power:
+          description: "Rating (30°C)"
+          unit: kVA
+          quantity:
+        inverter_count:
+          description: "Total Inverter Count"
+          unit:
+          quantity:
+        total_power:
+          description: "Total Inverter Power"
+          unit: kVA
+          quantity:
+
+pts:
+    heading: "PTS"
+    lines:
+        manufacturer:
+          description: "Manufacturer"
+          unit:
+          quantity:
+        model:
+          description: "Model"
+          unit:
+          quantity:
+        power:
+          description: "Rating"
+          unit: kVA
+          quantity:
+        pts_count:
+          description: "Total PTS Count"
+          unit:
+          quantity:
+        total_power:
+          description: "Total PTS Power"
+          unit: kVA
+          quantity:
+
+pcu:
+    heading: "PCU"
+    lines:
+        manufacturer:
+          description: "Manufacturer"
+          unit:
+          quantity:
+        model:
+          description: "Model"
+          unit:
+          quantity:
+        pcu_power:
+          description: "PCU Rating"
+          unit: kVA
+          quantity:
+        pcu_count:
+          description: "Total PCU Count"
+          unit:
+          quantity:
+        total_pcu_power:
+          description: "Total PCU Power"
+          unit: kVA
+          quantity:
+        inverters_per_pcu:
+          description: "Inverters per PCU"
+          unit:
+          quantity:
+        inverter_power:
+          description: "Inverter Rating"
+          unit: kVA
+          quantity:
+        inverter_count:
+          description: "Total Inverter Count"
+          unit:
+          quantity:
+        total_inverter_power:
+          description: "Total Inverter Power"
+          unit: kVA
+          quantity:
+
+models:
+    heading: "Models"
+    lines:
+        transposition_monofacial:
+          description: "Transposition Model (Monofacial Modules)"
+          unit:
+          quantity:
+        transposition_bifacial:
+          description: "Transposition Model (Bifacial Modules)"
+          unit:
+          quantity:
+        iam:
+          description: "IAM Model"
+          unit:
+          quantity:
+        temperature:
+          description: "Temperature Model"
+          unit:
+          quantity:
+        dc:
+          description: "DC Model"
+          unit:
+          quantity:
+        ac:
+          description: "AC Model"
+          unit:
+          quantity:
+        losses:
+          description: "Losses Model"
+          unit:
+          quantity:
+
+collection_losses:
+    heading: "Collection Losses"
+    lines:
+        shading:
+          description: "Shading"
+          unit: "%"
+          quantity:
+        iam:
+          description: "IAM"
+          unit: "%"
+          quantity:
+        soiling:
+          description: "Soiling"
+          unit: "%"
+          quantity:
+        snow:
+          description: "Snow"
+          unit: "%"
+          quantity:
+        degradation:
+          description: "Degradation"
+          unit: "%"
+          quantity:
+        temperature:
+          description: "Temperature"
+          unit: "%"
+          quantity:
+        quality:
+          description: "Module Quality"
+          unit: "%"
+          quantity:
+        lid:
+          description: "Light-Induced-Degradation"
+          unit: "%"
+          quantity:
+        mismatch:
+          description: "Module Mismatch"
+          unit: "%"
+          quantity:
+        connections:
+          description: "Connections"
+          unit: "%"
+          quantity:
+        dc_wiring:
+          description: "DC Wiring"
+          unit: "%"
+          quantity:
+        availability:
+          description: "Availability"
+          unit: "%"
+          quantity:
+
+system_losses:
+    heading: "System Losses"
+    lines:
+        inverter_losses:
+          description: "Inverter"
+          unit: "%"
+          quantity:
+        ac_wiring:
+          description: "AC Wiring"
+          unit: "%"
+          quantity:
+        mv_line:
+          description: "MV Line"
+          unit: "%"
+          quantity:
+        transformer_constant:
+          description: "Transformer Constant"
+          unit: "%"
+          quantity:
+        transformer_resistive:
+          description: "Transformer Resistive"
+          unit: "%"
+          quantity:
+
+results:
+    heading: "Results"
+    lines:
+        annual_energy_production:
+          description: "Annual Energy Production"
+          unit: "MWh/year"
+          quantity:
+        specific_production:
+          description: "Specific Production"
+          unit: "kWh/kWp/year"
+          quantity:
+        performance_ratio:
+          description: "Performance Ratio"
+          unit: "%"
+          quantity:
+
+accumulated_results:
+    heading: "Annual Results"
+    lines:
+        temp_air:
+          description: "TEMP"
+          measure: "Ambient Temperature"
+          unit: "°C"
+          quantity:
+        ghi:
+          description: "GHI"
+          measure: "Global Horizontal Irradiation"
+          unit: "kWh/m\xB2"
+          quantity:
+        dni:
+          description: "DNI"
+          measure: "Direct Normal Irradiation"
+          unit: "kWh/m\xB2"
+          quantity:
+        dhi:
+          description: "DHI"
+          measure: "Diffuse Horizontal Irradiation"
+          unit: "kWh/m\xB2"
+          quantity:
+        g_poa:
+          description: "G_POA"
+          measure: "Global Plane of Array Irradiation"
+          unit: "kWh/m\xB2"
+          quantity:
+        g_eff:
+          description: "G_EFF"
+          measure: "Global Effective Irradiation"
+          unit: "kWh/m\xB2"
+          quantity:
+        energy_array:
+          description: "E_ARR"
+          measure: "Effective Output Energy of Array"
+          unit: "MWh"
+          quantity:
+        energy_grid:
+          description: "E_GRID"
+          measure: "Effective Input Energy to the Grid"
+          unit: "MWh"
+          quantity:
+        performance_ratio:
+          description: "PR"
+          measure: "Performance Ratio"
+          unit: "%"
+          quantity:
+
+combined_losses:
+    heading: "Combined Losses"
+    lines:
+        collection_losses:
+            description: "DC Losses"
+            unit: MWh
+            quantity:
+        system_losses:
+          description: "AC Losses"
+          unit: MWh
+          quantity:
+
+losses_diagram:
+    heading: "Losses Diagram"
+    lines:
+        array_nominal_energy:
+          description: "Nominal Array Energy"
+          measure: absolute
+          unit: MWh
+          quantity:
+        shading:
+          description: "Shading Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        iam:
+          description: "IAM Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        soiling:
+          description: "Soiling Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+
+        snow:
+          description: "Snow Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        degradation:
+          description: "Degradation Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        temperature:
+          description: "Temperature Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        quality:
+          description: "Module Quality Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        lid:
+          description: "LID Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        mismatch:
+          description: "Module Mismatch Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        connections:
+          description: "Connections Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        dc_wiring:
+          description: "DC Wiring Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        availability:
+          description: "Availability Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        array_virtual_energy:
+          description: "Energy at Inverter Input"
+          measure: total
+          unit: MWh
+          quantity:
+
+        inverter:
+          description: "Inverter Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+
+        available_inverter_energy:
+          description: "Energy at Inverter Output"
+          measure: total
+          unit: MWh
+          quantity:
+        ac_wiring:
+          description: "AC Wiring Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        mv_line:
+          description: "MV Line Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        transformer_constant:
+          description: "Constant Transformer Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        transformer_resistive:
+          description: "Resistive Transformer Losses"
+          measure: relative
+          unit: "%"
+          quantity:
+        annual_energy_production:
+          description: "Annual Energy Into Grid"
+          measure: total
+          unit: MWh
+          quantity:

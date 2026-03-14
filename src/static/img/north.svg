@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="AutoPV Compass Mark">
+  <defs>
+    <style>
+      .apv-dark { fill: #012126; }   /* Deep Teal */
+      .apv-accent { fill: #FADA00; } /* Solar Yellow */
+      .apv-white { fill: #FFFFFF; }
+    </style>
+  </defs>
+
+  <!-- Outer Circle -->
+  <circle class="apv-dark" cx="50" cy="50" r="36"></circle>
+
+  <!-- Compass Needle -->
+  <path class="apv-white" d="M50 18 L65 78 L50 70 L35 78 Z"></path>
+
+  <!-- Inner Accent Tip -->
+  <polygon class="apv-accent" points="50,22 56,46 50,42 44,46"></polygon>
+
+  <!-- N -->
+  <text x="50" y="63" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" class="apv-accent">N</text>
+</svg>

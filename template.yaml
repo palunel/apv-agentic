@@ -1,0 +1,308 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: AutoPV Reports Service
+
+Parameters:
+  Environment:
+    Description: The name of the AWS environment being deployed to.
+    Type: String
+    AllowedValues:
+      - hangar
+      - launchpad
+      - orbit
+
+  ImageTag:
+    Description: The image tag of the container image to deploy to Lambda.
+    Type: String
+
+  SentryDSN:
+    Description: The unique Data Source name for this service's Sentry project
+    Type: String
+    NoEcho: true
+
+Mappings:
+  EnvironmentMap:
+    hangar:
+      Stage: "dev"
+    launchpad:
+      Stage: "prod"
+    orbit:
+      Stage: "prod"
+
+Resources:
+  ####################################
+  ### S3 Storage
+  ####################################
+  ReportStorageBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub "report-storage-bucket-${AWS::AccountId}-${Environment}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      AccelerateConfiguration:
+        AccelerationStatus: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireObjects
+            Status: Enabled
+            Prefix: ""
+            ExpirationInDays: 1
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders:
+              - "*"
+            AllowedMethods:
+              - "GET"
+            AllowedOrigins:
+              - "*"
+            ExposedHeaders:
+              - ""
+            MaxAge: 3000
+
+  ####################################
+  ### Load Balancer Rule & Target
+  ####################################
+  ReportsTargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      HealthCheckPath: /health
+      HealthCheckPort: 27032
+      HealthCheckProtocol: HTTP
+      Name: ReportsServiceTargetGroup
+      Port: 27032
+      Protocol: HTTP
+      TargetType: ip
+      VpcId: !ImportValue "AutoPV:VPCID"
+
+  ReportsTargetRule:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Properties:
+      ListenerArn: !ImportValue "AutoPV:LoadBalancerListenerARN"
+      Priority: 7
+      Conditions:
+        - Field: path-pattern
+          Values:
+            - "/reports*"
+      Actions:
+        - Type: forward
+          TargetGroupArn: !Ref ReportsTargetGroup
+
+  ####################################
+  ### IAM Roles
+  ####################################
+  ReportsServiceExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "ReportsServiceExecutionRole-${Environment}"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: "Allow"
+            Principal:
+              Service:
+                - "ecs-tasks.amazonaws.com"
+            Action:
+              - "sts:AssumeRole"
+      Policies:
+        - PolicyName: AccessECRImages
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - "ecr:GetDownloadUrlForLayer"
+                  - "ecr:BatchCheckLayerAvailability"
+                  - "ecr:BatchGetImage"
+                  - "ecr:DescribeImages"
+                Resource: !ImportValue "AutoPV:ContainerRepositoryARN"
+              - Effect: Allow
+                Action:
+                  - "ecr:GetAuthorizationToken"
+                Resource: "*"
+        - PolicyName: CreateLogs
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - "logs:CreateLogStream"
+                  - "logs:PutLogEvents"
+                Resource: "*"
+
+  ReportsServiceTaskRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "ReportsServiceTaskRole-${Environment}"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: "Allow"
+            Principal:
+              Service:
+                - "ecs-tasks.amazonaws.com"
+            Action:
+              - "sts:AssumeRole"
+      Policies:
+        - PolicyName: "S3BucketAccessPolicy"
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:ListBucket
+                  - s3:GetObject
+                  - s3:PutObject
+                Resource:
+                  - !GetAtt ReportStorageBucket.Arn
+                  - !Sub "${ReportStorageBucket.Arn}/*"
+                  - !ImportValue "AutoPV:FacilityStorageBucketArn"
+                  - !Sub
+                    - "${FacilityBucketArn}/*"
+                    - { FacilityBucketArn: !ImportValue "AutoPV:FacilityStorageBucketArn" }
+        - PolicyName: CreateLogs
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - "logs:CreateLogStream"
+                  - "logs:PutLogEvents"
+                Resource: "*"
+  ReportsServiceAutoScalingRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "ReportsServiceAutoScalingRole-${Environment}"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: "application-autoscaling.amazonaws.com"
+            Action: "sts:AssumeRole"
+      Policies:
+        - PolicyName: ECSAutoScalingPolicy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - "ecs:UpdateService"
+                  - "ecs:DescribeServices"
+                Resource: !Ref ReportsService
+              - Effect: Allow
+                Action:
+                  - "application-autoscaling:DescribeScalableTargets"
+                  - "application-autoscaling:DescribeScalingPolicies"
+                  - "application-autoscaling:RegisterScalableTarget"
+                  - "application-autoscaling:PutScalingPolicy"
+                Resource: "*"
+
+  ####################################
+  ### ECS Service & Tasks
+  ####################################
+  ReportsService:
+    Type: AWS::ECS::Service
+    Properties:
+      ServiceName: "Reports"
+      Cluster: !ImportValue "AutoPV:ClusterARN"
+      DesiredCount: 1
+      PropagateTags: "SERVICE"
+      LaunchType: "FARGATE"
+      LoadBalancers:
+        - ContainerPort: 27032
+          ContainerName: "ReportsContainer"
+          TargetGroupArn: !Ref ReportsTargetGroup
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          SecurityGroups:
+            - !ImportValue "AutoPV:ClusterSecurityGroupID"
+          Subnets:
+            - !ImportValue "AutoPV:FirstPrivateSubnetID"
+            - !ImportValue "AutoPV:SecondPrivateSubnetID"
+      TaskDefinition: !Ref ReportsServiceTaskDefinition
+      DeploymentConfiguration:
+        DeploymentCircuitBreaker:
+          Enable: true
+          Rollback: true
+
+  ReportsServiceTaskLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: "ReportsServiceTaskLogs"
+      RetentionInDays: 30
+
+  ReportsServiceTaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Cpu: "1024"
+      Memory: "2048"
+      RequiresCompatibilities:
+        - "FARGATE"
+      NetworkMode: "awsvpc"
+      ExecutionRoleArn: !GetAtt ReportsServiceExecutionRole.Arn
+      TaskRoleArn: !GetAtt ReportsServiceTaskRole.Arn
+      ContainerDefinitions:
+        - Name: "ReportsContainer"
+          Image: !Sub "${AWS::AccountId}.dkr.ecr.${AWS::Region}.amazonaws.com/autopv-images:${ImageTag}"
+          Essential: true
+          HealthCheck:
+            Command: [ "CMD-SHELL", "curl -f http://0.0.0.0:27032/health || exit 1" ]
+          LogConfiguration:
+            LogDriver: "awslogs"
+            Options:
+              awslogs-group: !Ref ReportsServiceTaskLogGroup
+              awslogs-stream-prefix: ecs
+              awslogs-region: !Ref AWS::Region
+          PortMappings:
+            - ContainerPort: 27032
+              HostPort: 27032
+              Protocol: tcp
+          Environment:
+            - Name: "STAGE"
+              Value: !FindInMap [ EnvironmentMap, !Ref Environment, Stage ]
+            - Name: "USE_HTTP"
+              Value: "False"
+            - Name: "PROJECTS_HOST"
+              Value: !Sub "api.${Environment}.7secondsolar.com"
+            - Name: "STORAGE_BUCKET_NAME"
+              Value: !ImportValue "AutoPV:FacilityStorageBucketName"
+            - Name: "REPORT_BUCKET_NAME"
+              Value: !Ref ReportStorageBucket
+            - Name: "COGNITO_USER_POOL_ID"
+              Value: !ImportValue "AutoPV:UserPoolID"
+            - Name: "COGNITO_CLIENT_ID"
+              Value: !ImportValue "AutoPV:UserPoolClientID"
+            - Name: "EZDXF_AUTO_LOAD_FONTS"
+              Value: "False"
+            - Name: "SENTRY_DSN"
+              Value: !Ref SentryDSN
+            - Name: "ENVIRONMENT"
+              Value: !Ref Environment
+
+  ReportsAutoScalingTarget:
+    Type: AWS::ApplicationAutoScaling::ScalableTarget
+    Properties:
+      MaxCapacity: 3
+      MinCapacity: 1
+      ResourceId: !Join [ "/", [ "service", !ImportValue "AutoPV:ClusterName", !GetAtt ReportsService.Name ] ]
+      RoleARN: !GetAtt ReportsServiceAutoScalingRole.Arn
+      ScalableDimension: ecs:service:DesiredCount
+      ServiceNamespace: ecs
+
+  ReportsAutoScalingPolicy:
+    Type: AWS::ApplicationAutoScaling::ScalingPolicy
+    Properties:
+      PolicyName: ServiceAutoScalingPolicy
+      PolicyType: TargetTrackingScaling
+      ScalingTargetId: !Ref ReportsAutoScalingTarget
+      TargetTrackingScalingPolicyConfiguration:
+        PredefinedMetricSpecification:
+          PredefinedMetricType: ECSServiceAverageCPUUtilization
+        ScaleInCooldown: 10
+        ScaleOutCooldown: 10
+        TargetValue: 70

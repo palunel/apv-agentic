@@ -1,0 +1,2541 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AUTOPV Reports Service API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/reports/preconfig": {
+      "post": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Create Pre Config Report",
+        "operationId": "create_pre_config_report_reports_preconfig_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/reports/boq": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Create Boq Report",
+        "operationId": "create_boq_report_reports_boq_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "build_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Build Id"
+            }
+          },
+          {
+            "name": "config_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Config Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "Download"
+            }
+          },
+          {
+            "name": "with_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "With Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BoqSection"
+                  },
+                  "title": "Response Create Boq Report Reports Boq Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/concept_boq": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Create Concept Boq Report",
+        "operationId": "create_concept_boq_report_reports_concept_boq_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "build_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Build Id"
+            }
+          },
+          {
+            "name": "config_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Config Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "Download"
+            }
+          },
+          {
+            "name": "with_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "With Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BoqSection"
+                  },
+                  "title": "Response Create Concept Boq Report Reports Concept Boq Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/dxf_report": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Create Dxf Report",
+        "operationId": "create_dxf_report_reports_dxf_report_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "build_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Build Id"
+            }
+          },
+          {
+            "name": "config_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Config Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "Download"
+            }
+          },
+          {
+            "name": "with_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "With Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/auto_layout_report": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Create Auto Layout Dxf Report",
+        "operationId": "create_auto_layout_dxf_report_reports_auto_layout_report_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "build_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Build Id"
+            }
+          },
+          {
+            "name": "config_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Config Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "Download"
+            }
+          },
+          {
+            "name": "with_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "With Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/accableschedule": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Get Ac Cable Schedule",
+        "operationId": "get_ac_cable_schedule_reports_accableschedule_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "build_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Build Id"
+            }
+          },
+          {
+            "name": "config_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Config Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "Download"
+            }
+          },
+          {
+            "name": "with_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "With Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcCableScheduleResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/dccableschedule": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Get Dc Cable Schedule",
+        "operationId": "get_dc_cable_schedule_reports_dccableschedule_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "build_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Build Id"
+            }
+          },
+          {
+            "name": "config_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Config Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "Download"
+            }
+          },
+          {
+            "name": "with_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "With Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DcCableScheduleResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/jbschedule": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Get Jb Schedule",
+        "operationId": "get_jb_schedule_reports_jbschedule_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "build_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Build Id"
+            }
+          },
+          {
+            "name": "config_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Config Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "Download"
+            }
+          },
+          {
+            "name": "with_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "With Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JbScheduleResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/gis_schedule": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Get Gis Schedule",
+        "operationId": "get_gis_schedule_reports_gis_schedule_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "build_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Build Id"
+            }
+          },
+          {
+            "name": "config_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Config Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "Download"
+            }
+          },
+          {
+            "name": "with_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "With Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/render": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Data For Render",
+        "operationId": "data_for_render_reports_render_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "build_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Build Id"
+            }
+          },
+          {
+            "name": "config_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Config Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "Download"
+            }
+          },
+          {
+            "name": "with_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "With Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/design_summary": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Get Design Summary",
+        "operationId": "get_design_summary_reports_design_summary_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "build_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Build Id"
+            }
+          },
+          {
+            "name": "config_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Config Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "Download"
+            }
+          },
+          {
+            "name": "with_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "With Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DesignSummaryOutput"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/detailed_yield": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Get Detailed Yield Report",
+        "operationId": "get_detailed_yield_report_reports_detailed_yield_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "build_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Build Id"
+            }
+          },
+          {
+            "name": "config_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Config Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "Download"
+            }
+          },
+          {
+            "name": "with_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "With Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YieldOutput"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/concept_yield": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Get Concept Yield Report",
+        "operationId": "get_concept_yield_report_reports_concept_yield_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "build_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Build Id"
+            }
+          },
+          {
+            "name": "config_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Config Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "Download"
+            }
+          },
+          {
+            "name": "with_offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": false,
+              "title": "With Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YieldOutput"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AcCable": {
+        "properties": {
+          "bending_radius": {
+            "type": "number",
+            "title": "Bending Radius"
+          },
+          "block_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Block Id"
+          },
+          "cable_v_drop": {
+            "type": "number",
+            "title": "Cable V Drop"
+          },
+          "circuit_percentage_v_drop": {
+            "type": "number",
+            "title": "Circuit Percentage V Drop"
+          },
+          "circuit_v_drop": {
+            "type": "number",
+            "title": "Circuit V Drop"
+          },
+          "destination": {
+            "type": "string",
+            "title": "Destination"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "junction_box": {
+            "type": "string",
+            "title": "Junction Box"
+          },
+          "length": {
+            "type": "number",
+            "title": "Length"
+          },
+          "manufacturer": {
+            "type": "string",
+            "title": "Manufacturer"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "outside_diameter": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Outside Diameter"
+          },
+          "power_loss_percentage": {
+            "type": "number",
+            "title": "Power Loss Percentage"
+          },
+          "power_loss_w": {
+            "type": "number",
+            "title": "Power Loss W"
+          },
+          "resistance_90": {
+            "type": "number",
+            "title": "Resistance 90"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "bending_radius",
+          "block_id",
+          "cable_v_drop",
+          "circuit_percentage_v_drop",
+          "circuit_v_drop",
+          "destination",
+          "id",
+          "junction_box",
+          "length",
+          "manufacturer",
+          "model",
+          "outside_diameter",
+          "power_loss_percentage",
+          "power_loss_w",
+          "resistance_90",
+          "size"
+        ],
+        "title": "AcCable"
+      },
+      "AcCableScheduleResponse": {
+        "properties": {
+          "ac_headers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ac Headers"
+          },
+          "ac_cables": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AcCable"
+            },
+            "type": "object",
+            "title": "Ac Cables"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ac_headers",
+          "ac_cables"
+        ],
+        "title": "AcCableScheduleResponse"
+      },
+      "AnchorPointModel": {
+        "properties": {
+          "x": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "X"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Y"
+          },
+          "z": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Z"
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y",
+          "z"
+        ],
+        "title": "AnchorPointModel"
+      },
+      "BlockEntry": {
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "title": "Parameter"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "parameter"
+        ],
+        "title": "BlockEntry"
+      },
+      "BlockTags": {
+        "properties": {
+          "dc": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/BlockEntry"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dc"
+          },
+          "dc_string_cables": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/BlockEntry"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dc String Cables"
+          },
+          "dc_sub_array_cables": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/BlockEntry"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dc Sub Array Cables"
+          },
+          "general": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/BlockEntry"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "General"
+          },
+          "lv_ac_string_cables": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lv Ac String Cables"
+          },
+          "trenching": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/BlockEntry"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trenching"
+          }
+        },
+        "type": "object",
+        "title": "BlockTags"
+      },
+      "BoqSection": {
+        "properties": {
+          "section": {
+            "type": "object",
+            "title": "Section"
+          }
+        },
+        "type": "object",
+        "required": [
+          "section"
+        ],
+        "title": "BoqSection"
+      },
+      "DcCable": {
+        "properties": {
+          "bending_radius": {
+            "type": "number",
+            "title": "Bending Radius"
+          },
+          "block_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Block Id"
+          },
+          "buried_length": {
+            "type": "number",
+            "title": "Buried Length"
+          },
+          "cable_v_drop": {
+            "type": "number",
+            "title": "Cable V Drop"
+          },
+          "circuit_percentage_v_drop": {
+            "type": "number",
+            "title": "Circuit Percentage V Drop"
+          },
+          "circuit_v_drop": {
+            "type": "number",
+            "title": "Circuit V Drop"
+          },
+          "destination": {
+            "type": "string",
+            "title": "Destination"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "junction_box": {
+            "type": "string",
+            "title": "Junction Box"
+          },
+          "length": {
+            "type": "number",
+            "title": "Length"
+          },
+          "manufacturer": {
+            "type": "string",
+            "title": "Manufacturer"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "neg_length": {
+            "type": "number",
+            "title": "Neg Length"
+          },
+          "no": {
+            "type": "number",
+            "title": "No"
+          },
+          "outside_diameter": {
+            "type": "number",
+            "title": "Outside Diameter"
+          },
+          "pos_length": {
+            "type": "number",
+            "title": "Pos Length"
+          },
+          "power_loss_percentage": {
+            "type": "number",
+            "title": "Power Loss Percentage"
+          },
+          "power_loss_w": {
+            "type": "number",
+            "title": "Power Loss W"
+          },
+          "resistance_90": {
+            "type": "number",
+            "title": "Resistance 90"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Size"
+          },
+          "string": {
+            "type": "string",
+            "title": "String"
+          },
+          "string_imp": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "String Imp"
+          },
+          "vmp": {
+            "type": "number",
+            "title": "Vmp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "bending_radius",
+          "block_id",
+          "buried_length",
+          "cable_v_drop",
+          "circuit_percentage_v_drop",
+          "circuit_v_drop",
+          "destination",
+          "id",
+          "junction_box",
+          "length",
+          "manufacturer",
+          "model",
+          "neg_length",
+          "no",
+          "outside_diameter",
+          "pos_length",
+          "power_loss_percentage",
+          "power_loss_w",
+          "resistance_90",
+          "size",
+          "string",
+          "string_imp",
+          "vmp"
+        ],
+        "title": "DcCable"
+      },
+      "DcCableScheduleResponse": {
+        "properties": {
+          "dc_headers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Dc Headers"
+          },
+          "dc_cables": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DcCable"
+            },
+            "type": "object",
+            "title": "Dc Cables"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dc_headers",
+          "dc_cables"
+        ],
+        "title": "DcCableScheduleResponse"
+      },
+      "DesignSummaryOutput": {
+        "properties": {
+          "block_tags": {
+            "$ref": "#/components/schemas/BlockTags"
+          },
+          "block_values": {
+            "$ref": "#/components/schemas/BlockTags"
+          },
+          "electrical_details": {
+            "$ref": "#/components/schemas/BlockTags"
+          },
+          "equipment_details": {
+            "items": {
+              "$ref": "#/components/schemas/BlockEntry"
+            },
+            "type": "array",
+            "title": "Equipment Details"
+          },
+          "routing_config": {
+            "items": {
+              "$ref": "#/components/schemas/BlockEntry"
+            },
+            "type": "array",
+            "title": "Routing Config"
+          },
+          "site_config": {
+            "items": {
+              "$ref": "#/components/schemas/BlockEntry"
+            },
+            "type": "array",
+            "title": "Site Config"
+          }
+        },
+        "type": "object",
+        "required": [
+          "block_tags",
+          "block_values",
+          "electrical_details",
+          "equipment_details",
+          "routing_config",
+          "site_config"
+        ],
+        "title": "DesignSummaryOutput"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HUDEntry": {
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "title": "Parameter"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "parameter",
+          "value",
+          "unit"
+        ],
+        "title": "HUDEntry"
+      },
+      "JbScheduleResponse": {
+        "properties": {
+          "headers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Headers"
+          },
+          "junction_boxes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JunctionBox"
+            },
+            "type": "object",
+            "title": "Junction Boxes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "headers",
+          "junction_boxes"
+        ],
+        "title": "JbScheduleResponse"
+      },
+      "JunctionBox": {
+        "properties": {
+          "ac_power": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ac Power"
+          },
+          "block_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Block Id"
+          },
+          "dc_power": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dc Power"
+          },
+          "input_sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Input Sources"
+          },
+          "inputs": {
+            "type": "integer",
+            "title": "Inputs"
+          },
+          "jb_id": {
+            "type": "string",
+            "title": "Jb Id"
+          },
+          "box_type": {
+            "type": "string",
+            "title": "Box Type"
+          },
+          "x": {
+            "type": "string",
+            "title": "X"
+          },
+          "y": {
+            "type": "string",
+            "title": "Y"
+          },
+          "z": {
+            "type": "string",
+            "title": "Z"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ac_power",
+          "block_id",
+          "dc_power",
+          "input_sources",
+          "inputs",
+          "jb_id",
+          "box_type",
+          "x",
+          "y",
+          "z"
+        ],
+        "title": "JunctionBox"
+      },
+      "MVS": {
+        "properties": {
+          "anchor_point": {
+            "$ref": "#/components/schemas/AnchorPointModel"
+          },
+          "block_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Block Id"
+          },
+          "dimensions": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Dimensions"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "oem": {
+            "type": "string",
+            "title": "Oem"
+          },
+          "rotation": {
+            "$ref": "#/components/schemas/AnchorPointModel"
+          }
+        },
+        "type": "object",
+        "required": [
+          "anchor_point",
+          "block_id",
+          "dimensions",
+          "id",
+          "model",
+          "oem",
+          "rotation"
+        ],
+        "title": "MVS"
+      },
+      "RenderResponse": {
+        "properties": {
+          "MVS": {
+            "items": {
+              "$ref": "#/components/schemas/MVS"
+            },
+            "type": "array",
+            "title": "Mvs"
+          },
+          "String_Inverters": {
+            "items": {
+              "$ref": "#/components/schemas/StringInverter"
+            },
+            "type": "array",
+            "title": "String Inverters"
+          },
+          "Trackers": {
+            "items": {
+              "$ref": "#/components/schemas/Tracker"
+            },
+            "type": "array",
+            "title": "Trackers"
+          },
+          "Strings": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Strings"
+          },
+          "Site_Config": {
+            "type": "object",
+            "title": "Site Config"
+          },
+          "HUD_Values": {
+            "items": {
+              "$ref": "#/components/schemas/HUDEntry"
+            },
+            "type": "array",
+            "title": "Hud Values"
+          }
+        },
+        "type": "object",
+        "required": [
+          "MVS",
+          "String_Inverters",
+          "Trackers",
+          "Strings",
+          "Site_Config",
+          "HUD_Values"
+        ],
+        "title": "RenderResponse"
+      },
+      "StringInverter": {
+        "properties": {
+          "anchor_point": {
+            "$ref": "#/components/schemas/AnchorPointModel"
+          },
+          "block_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Block Id"
+          },
+          "dimensions": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Dimensions"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "oem": {
+            "type": "string",
+            "title": "Oem"
+          },
+          "rotation": {
+            "$ref": "#/components/schemas/AnchorPointModel"
+          },
+          "tag": {
+            "type": "string",
+            "title": "Tag"
+          }
+        },
+        "type": "object",
+        "required": [
+          "anchor_point",
+          "block_id",
+          "dimensions",
+          "id",
+          "model",
+          "oem",
+          "rotation",
+          "tag"
+        ],
+        "title": "StringInverter"
+      },
+      "Tracker": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "anchor_point": {
+            "$ref": "#/components/schemas/AnchorPointModel"
+          },
+          "dimensions": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Dimensions"
+          },
+          "rotation": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rotation"
+          },
+          "block_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Block Id"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "oem": {
+            "type": "string",
+            "title": "Oem"
+          },
+          "number_of_strings": {
+            "type": "integer",
+            "title": "Number Of Strings"
+          },
+          "piles": {
+            "items": {
+              "$ref": "#/components/schemas/AnchorPointModel"
+            },
+            "type": "array",
+            "title": "Piles"
+          },
+          "string_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "String Ids"
+          },
+          "motor_gap": {
+            "type": "number",
+            "title": "Motor Gap"
+          },
+          "tracker_config_string": {
+            "type": "string",
+            "title": "Tracker Config String"
+          },
+          "torque_tube_overhang": {
+            "type": "number",
+            "title": "Torque Tube Overhang"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "anchor_point",
+          "dimensions",
+          "rotation",
+          "block_id",
+          "model",
+          "oem",
+          "number_of_strings",
+          "piles",
+          "string_ids",
+          "motor_gap",
+          "tracker_config_string",
+          "torque_tube_overhang"
+        ],
+        "title": "Tracker"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "YieldOutput": {
+        "properties": {
+          "site_parameters": {
+            "$ref": "#/components/schemas/YieldSubCategories"
+          },
+          "system_parameters": {
+            "$ref": "#/components/schemas/YieldSubCategories"
+          },
+          "module": {
+            "$ref": "#/components/schemas/YieldSubCategories"
+          },
+          "inverter": {
+            "$ref": "#/components/schemas/YieldSubCategories"
+          },
+          "models": {
+            "$ref": "#/components/schemas/YieldSubCategories"
+          },
+          "collection_losses": {
+            "$ref": "#/components/schemas/YieldSubCategories"
+          },
+          "system_losses": {
+            "$ref": "#/components/schemas/YieldSubCategories"
+          },
+          "results": {
+            "$ref": "#/components/schemas/YieldSubCategories"
+          },
+          "accumulated_results": {
+            "$ref": "#/components/schemas/YieldSubCategories"
+          },
+          "combined_losses": {
+            "$ref": "#/components/schemas/YieldSubCategories"
+          },
+          "losses_diagram": {
+            "$ref": "#/components/schemas/YieldSubCategories"
+          }
+        },
+        "type": "object",
+        "required": [
+          "site_parameters",
+          "system_parameters",
+          "module",
+          "inverter",
+          "models",
+          "collection_losses",
+          "system_losses",
+          "results",
+          "accumulated_results",
+          "combined_losses",
+          "losses_diagram"
+        ],
+        "title": "YieldOutput"
+      },
+      "YieldSubCategories": {
+        "properties": {
+          "heading": {
+            "type": "string",
+            "title": "Heading"
+          },
+          "lines": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Lines"
+          }
+        },
+        "type": "object",
+        "required": [
+          "heading",
+          "lines"
+        ],
+        "title": "YieldSubCategories"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

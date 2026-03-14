@@ -1,0 +1,573 @@
+
+- section:
+    heading: "PV Array Key Equipment"
+    lines:
+        - line:
+            hook: module
+            description: "Supply PV Modules"
+            definition: module
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: module
+            description: "Install PV Modules"
+            definition: module
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: module_interconnection
+            description: "Interconnection of PV Modules in series as a string with their own PV connectors"
+            definition: module
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: tracker
+            description: "Supply PV trackers"
+            definition: tracker
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: tracker
+            description: "Install PV trackers"
+            definition: tracker
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: string_inverter
+            description: "Supply string inverters"
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: string_inverter
+            description: "Install string inverters"
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: ac_combiner_box
+            description: "Supply AC Combiner Boxes"
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: ac_combiner_box
+            description: "Install AC Combiner Boxes"
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: pts
+            description: "Supply Power Transformation Station (PTS) including LV/MV transformers,
+            all LV and MV equipment and accessories"
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            hook: pts
+            description: "Install Power Transformation Station (PTS) including LV/MV transformers,
+            all LV and MV equipment and accessories"
+            manufacturer:
+            model:
+            unit: No.
+            quantity:
+        - line:
+            description: "Power Transformation Station (PTS) Foundation Earthworks"
+            unit: No.
+            quantity:
+        - line:
+            description: "Power Transformation Station (PTS) Foundation"
+            unit: No.
+            quantity:
+
+- section:
+    heading: "Cabling"
+    sections:
+        - section:
+            heading: "LV DC"
+            lines:
+                - line:
+                    hook: string_cable
+                    description: "Supply String Cable"
+                    manufacturer:
+                    model:
+                    unit: m
+                    quantity:
+                - line:
+                    hook: string_cable
+                    description: "Install String Cable"
+                    manufacturer:
+                    model:
+                    unit: m
+                    quantity:
+                - line:
+                    hook: string_cable_terminations
+                    description: "String Cable Terminations"
+                    manufacturer:
+                    model:
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: string_cable_terminations
+                    description: "Install String Cable Terminations"
+                    manufacturer:
+                    model:
+                    unit: No.
+                    quantity:
+        - section:
+            heading: "LV AC"
+            lines:
+                - line:
+                    hook: ac_jb_pcu_cable
+                    description: "Supply LVAC cable"
+                    manufacturer:
+                    model:
+                    unit: m
+                    quantity:
+                - line:
+                    hook: ac_jb_pcu_cable
+                    description: "Install LVAC cable"
+                    manufacturer:
+                    model:
+                    unit: m
+                    quantity:
+                - line:
+                    hook: lvac_cable_terminations
+                    description: "Supply LVAC Cable Terminations"
+                    manufacturer:
+                    model:
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: lvac_cable_terminations
+                    description: "Install LVAC Cable Terminations"
+                    manufacturer:
+                    model:
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: ac_jb_cb_cable
+                    description: "Supply AC Sub Array Cable"
+                    manufacturer:
+                    model:
+                    unit: m
+                    quantity:
+                - line:
+                    hook: ac_jb_cb_cable
+                    description: "Install AC Sub Array Cable"
+                    manufacturer:
+                    model:
+                    unit: m
+                    quantity:
+                - line:
+                    hook: ac_sub_array_cable_terminations
+                    description: "Supply AC Sub Array Cable Terminations"
+                    manufacturer:
+                    model:
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: ac_sub_array_cable_terminations
+                    description: "Install AC Sub Array Cable Terminations"
+                    manufacturer:
+                    model:
+                    unit: No.
+                    quantity:
+        - section:
+            heading: "MV AC"
+            lines:
+                - line:
+                    hook: mv_cable_length
+                    description: "Supply and install MVac cables rated 19/33 kV, AL, to IEC 60502 or
+                    SANS 1339"
+                    unit: m
+                    quantity:
+                - line:
+                    hook: mv_cable_terminations
+                    description: "Supply and install MVac cable terminations for 19/33 kV, AL cables"
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: surge_arrestors
+                    description: "Supply and install MVac Surge arrestors for 19/33 kV, AL cables"
+                    unit: No.
+                    quantity:
+                - line:
+                    description: "Supply and install MVac cable joints for 19/33 kV, AL cables"
+                    unit: No.
+                    quantity: 0
+        - section:
+            heading: "LV Auxiliary"
+            lines:
+                - line:
+                    hook: aux_cables
+                    description: "Supply and install LVac auxiliary cables rated 0.6 / 1 kV to SANS 1507-4"
+                    unit: m
+                    quantity:
+                - line:
+                    hook: aux_cable_terminations
+                    description: "Supply and install LVac auxiliary cable terminations for 0.6 / 1 kV
+                    cables"
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: perimeter_aux_transformer_plinths
+                    description: "Plinth for transformer and LV distribution kiosk"
+                    unit: No.
+                    quantity:
+        - section:
+            heading: "SCADA & Comms"
+            lines:
+                - line:
+                    hook: scada_optical_fibre_cables
+                    description: "Supply, Installation and Checking of Optical Fibre Cable - (12-Core)
+                    OM3 loose-tube multimode including terminations, connectors, patch leads, labels
+                    and all accessories required"
+                    unit: m
+                    quantity:
+                - line:
+                    hook: scada_copper_cable_length
+                    description: "Supply, Installation and Checking of F/UTP Copper Ethernet CAT6 Cable
+                    including metallic RJ45 terminations, labels and connectors."
+                    unit: m
+                    quantity:
+
+- section:
+    heading: "Cable Management"
+    sections:
+        - section:
+            heading: "LV DC"
+            lines:
+                - line:
+                    hook: string_cable_ties
+                    description: "Supply and install polymeric UV and heat resistant cable ties to secure
+                    the PV module leads or PV string cables"
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: module_edge_cable_clips
+                    description: "Supply and install metal cable clips for supporting PV string cables
+                    along PV module edge at the tracker motor gap"
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: motor_gap_conduits
+                    description: "Conduits for string cables crossing PV Tracker motor gap"
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: torque_tube_conduits
+                    description: "Conduits at the end of the PV table attached to the torque tube to
+                    support the PV string cables routed towards the conduit transitioning underground."
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: table_to_trench_conduit_length
+                    description: "Conduits (including bends and fittings) transitioning from the end
+                    of the PV tables into the DC trench, routed towards the string inverter."
+                    unit: m
+                    quantity:
+                - line:
+                    hook: motor_gap_conduit_clamps
+                    description: "Supply and install conduit clamps for conduit crossing the PV tracker
+                    central motor gap."
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: torque_tube_conduit_clamps
+                    description: "Supply and install conduit clamps/straps for conduit at the end of
+                    the PV table attached to the torque tube."
+                    unit: No.
+                    quantity:
+        - section:
+            heading: "LV AC"
+            lines:
+                - line:
+                    hook: lvac_hdpe_conduits
+                    description: "Supply and install heavy duty HDPE conduits for LVac cables at string
+                    inverter termination point"
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: lvac_conduit_clamps
+                    description: "Supply and install conduit clamps/straps for LVac conduits at string
+                    inverter termination point"
+                    unit: No.
+                    quantity:
+        - section:
+            heading: "MV AC"
+            lines:
+                - line:
+                    hook: mvac_conduits
+                    description: "Supply and install conduits for MVac cables"
+                    unit: No.
+                    quantity:
+        - section:
+            heading: "LV Auxiliary"
+            lines:
+                - line:
+                    hook: lv_auxiliary_cables
+                    description: "Supply and install conduits for LV auxiliary cables"
+                    unit: No.
+                    quantity:
+        - section:
+            heading: "SCADA & Comms"
+            lines:
+                - line:
+                    hook: scada_conduits
+                    description: "Supply and install UV stabilised heavy duty 63mm\xD8 HDPE or medium
+                    duty (or above) polypropylene conduits."
+                    unit: m
+                    quantity:
+                - line:
+                    hook: scada_cable_wiremesh
+                    description: "Supply, Delivery, Installation and Checking of medium duty HDG wiremesh"
+                    unit: m
+                    quantity:
+
+- section:
+    heading: "Trenching and Piling"
+    sections:
+        - section:
+            heading: "Main Trenches"
+            lines:
+                - line:
+                    hook: dc_trench_lengths
+                    description: "DC (500 mm x 600 mm)"
+                    unit: m
+                    quantity:
+                - line:
+                    hook: sub_array_trench_length
+                    description: "LVac (width: 500 - 2000 mm x depth: 650 mm)"
+                    unit: m
+                    quantity:
+                - line:
+                    hook: mvac_trench_lengths
+                    description: "MVac (width: 500 - 1200 mm x depth: 1000 mm)"
+                    unit: m
+                    quantity:
+                - line:
+                    hook: laux_trenching
+                    description: "Laux (500 mm x 600 mm)"
+                    unit: m
+                    quantity:
+                - line:
+                    hook: scada_trenching
+                    description: "SCADA & Comms (500 mm x 600 mm)"
+                    unit: m
+                    quantity:
+        - section:
+            heading: "Piling"
+            lines:
+                - line:
+                    hook: pile
+                    description: "Install Pile Structures Type 1 inclusive of supply of all required
+                    material and consumables"
+                    manufacturer:
+                    model:
+                    unit: No.
+                    quantity:
+
+- section:
+    heading: "C&I Equipment"
+    sections:
+        - section:
+            heading: "O&M C&I Equipment"
+            lines:
+                - line:
+                    hook: ci_equipment
+                    description: "Supply of all C&I Equipment including cabinets, servers, workstations,
+                    WiFi AP's cabling and other"
+                    unit: No.
+                    quantity:
+        - section:
+            heading: "PV Plant C&I Equipment"
+            lines:
+                - line:
+                    hook: cctv_server_cabinets
+                    description: "Supply and install Data Acquisition System including all cabinets,
+                    servers and field equipment"
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: weather_station
+                    description: "Supply and install weather station"
+                    unit: No.
+                    quantity:
+        - section:
+            heading: "Software"
+            lines:
+                - line:
+                    hook: scada_software
+                    description: "Supply and install SCADA software"
+                    unit: No.
+                    quantity:
+
+- section:
+    heading: "Civil Works"
+    sections:
+        - section:
+            heading: "Earth Works"
+            lines:
+                - line:
+                    hook: clean_terrain
+                    description: "Clean Terrain"
+                    unit: "m\xB2"
+                    quantity:
+                - line:
+                    hook: clean_project_area
+                    description: "Clean project area"
+                    unit: "m\xB2"
+                    quantity:
+                - line:
+                    hook: cut_and_fill
+                    description: "General Cut & Fill"
+                    unit: "m\xB3"
+                    quantity:
+        - section:
+            heading: "Roads"
+            lines:
+                - line:
+                    hook: g7_layers
+                    description: "G7 layers"
+                    unit: "m\xB3"
+                    quantity:
+                - line:
+                    hook: g5_layers
+                    description: "G5 layers"
+                    unit: "m\xB3"
+                    quantity:
+                - line:
+                    hook: gravel_wearing_course
+                    description: "Gravel Wearing Course"
+                    unit: "m\xB3"
+                    quantity:
+                - line:
+                      hook: road_length
+                      description: "Finishing of the road after completion of all construction works, including grading,
+                       watering and rolling of all roads."
+                      unit: m
+                      quantity:
+        - section:
+            heading: "Fence & Buildings"
+            lines:
+                - line:
+                    hook: security_fence
+                    description: "Metal fence (2m high)"
+                    unit: m
+                    quantity:
+                - line:
+                    hook: security_gate
+                    description: "Gate 6m"
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: security_gate_house
+                    description: "Security gate house"
+                    unit: "m\xB2"
+                    quantity:
+                - line:
+                    hook: om_building_size
+                    description: "O&M Building"
+                    unit: "m\xB2"
+                    quantity:
+        - section:
+            heading: "Other"
+            lines:
+                - line:
+                    hook: culverts_drainage
+                    description: "Prefabricated concrete pipe Culverts, 450mm diameter, concrete encased"
+                    unit: m
+                    quantity:
+                - line:
+                    hook: longitudinal_drainage
+                    description: "Longitudinal drainage, 3m wide, 300mm depth"
+                    unit: m
+                    quantity:
+                - line:
+                    hook: ancillary_works
+                    description: "Ancillary works"
+                    unit: No.
+                    quantity:
+
+- section:
+    heading: "Other"
+    sections:
+        - section:
+            heading: "Earthing"
+            lines:
+                - line:
+                    hook: copper_earth_cables
+                    description: "Supply and install copper earth cables"
+                    unit: m
+                    quantity:
+                - line:
+                    hook: earth_mats_bars_fittings
+                    description: "Supply and install earth mats, bars and fittings"
+                    unit: No.
+                    quantity:
+        - section:
+            heading: Lightning Protection
+            lines:
+                - line:
+                    hook: lightning_protection
+                    description: "Supply and install lightning protection"
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: additional_tracker_bonding
+                    description: "Trackers additional bonding"
+                    unit: No.
+                    quantity:
+        - section:
+            heading: "Other"
+            lines:
+                - line:
+                    hook: testing_commissioning_documentation
+                    description: "Testing, commissioning and documentation"
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: general_and_preliminary
+                    description: "General and preliminary"
+                    unit: No.
+                    quantity:
+                - line:
+                    hook: studies
+                    description: "Studies"
+                    unit: No.
+                    quantity:
+
+- section:
+    heading: "Grid Connection"
+    lines:
+        - line:
+            hook: grid_connection_infrastructure
+            description: "Grid connection infrastructure"
+            unit: No.
+            quantity:
+        - line:
+            hook: overhead_lines
+            description: "Overhead Lines"
+            unit: No.
+            quantity:
+        - line:
+            hook: reactive_compensation
+            description: "Reactive compensation"
+            unit: No.
+            quantity:
